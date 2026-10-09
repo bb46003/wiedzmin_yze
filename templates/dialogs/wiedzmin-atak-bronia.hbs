@@ -28,6 +28,11 @@
       <input type="number" value="{{adrenalina}}" readonly />
     </div>
   {{/if}}
+  <div class="form-group">
+    <label>Wybrana broń</label>
+    <label class="wybrana-bron">{{weapon.name}}</label>
+    <label class="wybrana-bron-celnosc">Celnosc: {{weapon.system.celnosc}}</label>
+  </div>
     <div class="form-group">
     <label>Dodatkowy modyfikator</label>
     <input type="number" name="modifier" value="0" />

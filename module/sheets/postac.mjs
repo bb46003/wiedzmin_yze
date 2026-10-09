@@ -339,6 +339,9 @@ export class postacSheet extends api.HandlebarsApplicationMixin(
           actor.system.zwiekszMoc(itemData.system.dodatkowaMoc);
         }
         await actor.createEmbeddedDocuments("Item", [itemData]);
+        if(itemData.system.usuwaForsowanie){
+          await this.actor.update({["system.adrenalina.max"]: 0, ["system.adrenalina.value"]: 0})
+        }
         break;
       }
 

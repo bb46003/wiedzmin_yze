@@ -220,6 +220,7 @@ export class postacDataModel extends foundry.abstract.TypeDataModel {
     this._prepareConditions();
     this._prepareMoc();
     this._maxZycia();
+    this._adrenalina();
     this._inicjatywa();
   }
   _inicjatywa() {
@@ -228,6 +229,15 @@ export class postacDataModel extends foundry.abstract.TypeDataModel {
     );
     if (pancerz.length > 0) {
       this.inicjatywa = pancerz[0].system.wartosc_efektu;
+    }
+  }
+  _adrenalina(){
+      const talentUsuwaAdrenalina = this.parent.items.find(
+      (i) => i.type === "talenty" && i.system.usuwaForsowanie,
+    );
+    if (talentUsuwaAdrenalina) {
+      this.adrenalina.max = 0;
+      this.adrenalina.value = 0;
     }
   }
   _maxZycia() {

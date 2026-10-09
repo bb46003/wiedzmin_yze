@@ -40,7 +40,7 @@ export class WiedzminRoll extends foundry.dice.Roll {
       secondArtibute && Object.keys(secondArtibute).length > 0;
     const actor = await game.actors.get(actorID);
     const talenty = actor.items.filter((item) => item.type === "talenty");
-    const maTelentBlokujacy = !talenty.some(
+    const maTelentBlokujacy = talenty.some(
       (item) => item.system?.usuwaForsowanie === true,
     );
 
@@ -95,7 +95,7 @@ export class WiedzminRoll extends foundry.dice.Roll {
                 : `${basePool}dn`;
             let flavor = "Test";
             let forsowanie = true;
-            if (!maTelentBlokujacy || actor.type === "npc") {
+            if (maTelentBlokujacy || actor.type === "npc") {
               forsowanie = false;
             }
             const roll = new WiedzminRoll(
@@ -136,7 +136,8 @@ export class WiedzminRoll extends foundry.dice.Roll {
     atrybutKey = "",
     umiejkaKey = "",
   } = {}) {
-    const maTelentBlokujacy = !item.some(
+     const actor = await game.actors.get(actorID);
+    const maTelentBlokujacy = actor.items.some(
       (item) => item.system?.usuwaForsowanie === true,
     );
     const content = await foundry.applications.handlebars.renderTemplate(
@@ -151,7 +152,7 @@ export class WiedzminRoll extends foundry.dice.Roll {
         item,
       },
     );
-    const actor = await game.actors.get(actorID);
+   
     new foundry.applications.api.DialogV2({
       window: { title: "Czerpanie Mocy" },
       content,
@@ -196,7 +197,7 @@ export class WiedzminRoll extends foundry.dice.Roll {
                 : `${basePool}dn`;
             let flavor = "Test";
             let forsowanie = true;
-            if (!maTelentBlokujacy || actor.type === "npc") {
+            if (maTelentBlokujacy || actor.type === "npc") {
               forsowanie = false;
             }
             const roll = new WiedzminRoll(
@@ -238,12 +239,12 @@ export class WiedzminRoll extends foundry.dice.Roll {
   } = {}) {
     const actor = await game.actors.get(actorID);
     let weapon;
-    if (typeof weaponId === String) {
+    if (typeof weaponId === "string") {
       weapon = actor.items.get(weaponId);
     } else {
       weapon = weaponId;
     }
-    const maTelentBlokujacy = !item.some(
+    const maTelentBlokujacy = actor.items.some(
       (item) => item.system?.usuwaForsowanie === true,
     );
     if (!weapon) {
@@ -259,6 +260,7 @@ export class WiedzminRoll extends foundry.dice.Roll {
         umiejkaLabel,
         adrenalina,
         item,
+        weapon: weapon,
         hasSecondAttribute: false,
       },
     );
@@ -321,7 +323,7 @@ export class WiedzminRoll extends foundry.dice.Roll {
                 : `${basePool}dn`;
             let flavor = "Atakk";
             let forsowanie = true;
-            if (!maTelentBlokujacy || actor.type === "npc") {
+            if (maTelentBlokujacy || actor.type === "npc") {
               forsowanie = false;
             }
             const roll = new WiedzminRoll(
