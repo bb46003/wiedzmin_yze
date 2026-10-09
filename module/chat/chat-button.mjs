@@ -321,7 +321,7 @@ async function zadajObrazenia(event, message) {
     obrazenia = bron.system.obrazenia;
   } else {
     bron = bronId;
-    obrazenia = bronId.obrazenia;
+    obrazenia = bronId.system.obrazenia;
   }
   const telenty = data.item;
   let modifikatorObrazen = 0;
@@ -362,7 +362,7 @@ async function zadajObrazenia(event, message) {
   });
 
   const zadaneObrazenia = [];
-let wyparowanoObrazen = data?.wyparowane;
+let wyparowanoObrazen = data?.wyparowane ? data.wyparowane : 0;
   if (cel.length > 0) {
     await Promise.all(
       cel.map(async (target) => {
