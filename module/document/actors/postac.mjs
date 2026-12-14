@@ -29,6 +29,7 @@ export class postacActor extends foundry.documents.Actor {
     }
   }
   async _onUpdate(data, options, user) {
+    await super._onUpdate(data, options, user);
     const changeName = data?.name ?? false;
     if (changeName && this.type === "postac") {
       const tokenName = data.name;

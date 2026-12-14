@@ -401,6 +401,7 @@ export class postacDataModel extends foundry.abstract.TypeDataModel {
           powiazaneTalenty.push(item);
         }
       }
+      
     });
 
     return { powiazaneTalenty, powiazaneAtrybuty };

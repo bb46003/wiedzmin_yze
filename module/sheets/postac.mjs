@@ -71,7 +71,7 @@ export class postacSheet extends api.HandlebarsApplicationMixin(
     czary: {
       template: "systems/wiedzmin_yze/templates/postac/czary.hbs",
     },
-    nac: {
+    nav: {
       template: "systems/wiedzmin_yze/templates/postac/nav.hbs",
     },
   };
@@ -327,7 +327,7 @@ export class postacSheet extends api.HandlebarsApplicationMixin(
     if (droppedItem.type !== "Item") return;
 
     const itemDoc = await fromUuid(droppedItem.uuid);
-    let itemData = itemDoc.toObject(); // IMPORTANT
+    let itemData = itemDoc.toObject(); 
 
     switch (itemData.type) {
       case "talenty": {
